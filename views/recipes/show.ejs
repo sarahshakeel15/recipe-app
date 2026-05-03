@@ -1,0 +1,153 @@
+<%- include('../partials/header', { title: recipe.title }) %>
+
+<div class="max-w-5xl mx-auto px-6 py-10">
+  <!-- Breadcrumb -->
+  <div class="text-sm text-gray-400 mb-6 flex items-center gap-2">
+    <a href="/" class="hover:text-brand-600">Home</a>
+    <i class="fas fa-chevron-right text-xs"></i>
+    <a href="/recipes" class="hover:text-brand-600">Recipes</a>
+    <i class="fas fa-chevron-right text-xs"></i>
+    <span class="text-gray-600 font-medium"><%= recipe.title %></span>
+  </div>
+
+  <!-- Header Card -->
+  <div class="bg-white rounded-3xl shadow-sm border border-orange-100 overflow-hidden mb-8">
+    <!-- Image Banner -->
+    <div class="h-64 md:h-80 bg-gradient-to-br from-orange-100 to-amber-100 flex items-center justify-center relative">
+      <% if (recipe.image) { %>
+        <img src="/images/uploads/<%= recipe.image %>" alt="<%= recipe.title %>" class="w-full h-full object-cover" />
+      <% } else { %>
+        <span class="text-9xl opacity-30"><%= recipe.category_icon || '🍽️' %></span>
+      <% } %>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+      <div class="absolute bottom-5 left-6">
+        <span class="tag bg-brand-600 text-white text-sm px-3 py-1 mr-2"><%= recipe.category_name || 'General' %></span>
+        <span class="tag bg-white/90 text-gray-700 text-sm px-3 py-1">
+          <%= recipe.difficulty === 'Easy' ? '🟢' : recipe.difficulty === 'Medium' ? '🟡' : '🔴' %>
+          <%= recipe.difficulty %>
+        </span>
+      </div>
+    </div>
+
+    <div class="p-8">
+      <div class="flex items-start justify-between flex-wrap gap-4 mb-4">
+        <div>
+          <h1 class="font-display text-3xl md:text-4xl font-bold text-dark"><%= recipe.title %></h1>
+          <p class="text-gray-500 mt-2 text-sm">By <strong class="text-gray-700"><%= recipe.author || 'Chef' %></strong> &bull; <%= new Date(recipe.created_at).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) %></p>
+        </div>
+        <div class="flex gap-2">
+          <a href="/recipes/<%= recipe.id %>/edit" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-gray-200 transition flex items-center gap-1">
+            <i class="fas fa-edit"></i> Edit
+          </a>
+          <form action="/recipes/<%= recipe.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure?')">
+            <button class="bg-red-50 text-red-500 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-red-100 transition flex items-center gap-1">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <% if (recipe.description) { %>
+        <p class="text-gray-600 leading-relaxed mb-6"><%= recipe.description %></p>
+      <% } %>
+
+      <!-- Meta Stats -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="bg-brand-50 rounded-2xl p-4 text-center">
+          <div class="text-2xl mb-1">⏱️</div>
+          <div class="font-bold text-dark"><%= recipe.prep_time || 0 %> min</div>
+          <div class="text-xs text-gray-500">Prep Time</div>
+        </div>
+        <div class="bg-brand-50 rounded-2xl p-4 text-center">
+          <div class="text-2xl mb-1">🔥</div>
+          <div class="font-bold text-dark"><%= recipe.cook_time || 0 %> min</div>
+          <div class="text-xs text-gray-500">Cook Time</div>
+        </div>
+        <div class="bg-brand-50 rounded-2xl p-4 text-center">
+          <div class="text-2xl mb-1">🍽️</div>
+          <div class="font-bold text-dark"><%= recipe.servings %></div>
+          <div class="text-xs text-gray-500">Servings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ingredients & Instructions -->
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-10">
+    <!-- Ingredients -->
+    <div class="md:col-span-2 bg-white rounded-3xl p-6 shadow-sm border border-orange-100 h-fit">
+      <h2 class="font-display text-2xl font-bold text-dark mb-5 flex items-center gap-2">
+        🛒 Ingredients
+      </h2>
+      <ul class="space-y-3">
+        <% recipe.ingredients_list.forEach(ingredient => { %>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i class="fas fa-check text-xs"></i>
+            </span>
+            <%= ingredient %>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <!-- Instructions -->
+    <div class="md:col-span-3 bg-white rounded-3xl p-6 shadow-sm border border-orange-100">
+      <h2 class="font-display text-2xl font-bold text-dark mb-5 flex items-center gap-2">
+        📋 Instructions
+      </h2>
+      <ol class="space-y-5">
+        <% recipe.instructions_list.forEach((step, i) => { %>
+          <li class="flex gap-4 text-sm text-gray-700">
+            <span class="min-w-[32px] h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0"><%= i + 1 %></span>
+            <span class="pt-1 leading-relaxed"><%= step %></span>
+          </li>
+        <% }) %>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Comments Section -->
+  <div class="bg-white rounded-3xl p-6 shadow-sm border border-orange-100 mb-8">
+    <h2 class="font-display text-2xl font-bold text-dark mb-6">
+      💬 Comments (<%= comments.length %>)
+    </h2>
+
+    <!-- Add comment form -->
+    <form action="/recipes/<%= recipe.id %>/comments" method="POST" class="mb-8">
+      <label class="block text-sm font-semibold text-gray-600 mb-2">Leave a comment</label>
+      <textarea name="content" rows="3" required placeholder="Share your experience with this recipe..."
+        class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-sm focus:ring-2 focus:ring-brand-300 outline-none resize-none bg-gray-50"></textarea>
+      <button type="submit" class="btn-primary text-white mt-3 px-6 py-2.5 rounded-xl text-sm font-semibold">
+        <i class="fas fa-paper-plane mr-1"></i> Post Comment
+      </button>
+    </form>
+
+    <!-- Comments list -->
+    <% if (comments.length === 0) { %>
+      <p class="text-gray-400 text-sm text-center py-6">No comments yet. Be the first!</p>
+    <% } else { %>
+      <div class="space-y-4">
+        <% comments.forEach(c => { %>
+          <div class="flex gap-4 p-4 bg-gray-50 rounded-2xl">
+            <div class="w-9 h-9 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
+              <%= c.commenter_name ? c.commenter_name[0].toUpperCase() : 'A' %>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-dark"><%= c.commenter_name || 'Anonymous' %>
+                <span class="text-xs font-normal text-gray-400 ml-2"><%= new Date(c.created_at).toLocaleDateString() %></span>
+              </div>
+              <p class="text-sm text-gray-600 mt-1"><%= c.content %></p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <a href="/recipes" class="inline-flex items-center gap-2 text-brand-600 font-semibold text-sm hover:text-brand-800 transition">
+    <i class="fas fa-arrow-left"></i> Back to Recipes
+  </a>
+</div>
+
+<%- include('../partials/footer') %>

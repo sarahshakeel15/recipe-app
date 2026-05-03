@@ -1,0 +1,115 @@
+<%- include('../partials/header', { title: 'All Recipes' }) %>
+
+<div class="max-w-7xl mx-auto px-6 py-12">
+  <!-- Page Header -->
+  <div class="mb-10">
+    <p class="text-brand-600 font-semibold text-sm mb-1">Explore Our Collection</p>
+    <h1 class="font-display text-4xl font-bold text-dark">All Recipes</h1>
+  </div>
+
+  <!-- Search & Filter Form -->
+  <form method="GET" action="/recipes" class="bg-white rounded-3xl shadow-sm border border-orange-100 p-6 mb-10">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="md:col-span-2">
+        <label class="block text-xs font-semibold text-gray-500 mb-1">Search</label>
+        <div class="relative">
+          <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input type="text" name="search" value="<%= search %>" placeholder="Search recipes..."
+            class="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-300 focus:border-brand-400 outline-none bg-gray-50" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-gray-500 mb-1">Category</label>
+        <select name="category" class="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-300 outline-none bg-gray-50">
+          <option value="">All Categories</option>
+          <% categories.forEach(cat => { %>
+            <option value="<%= cat.id %>" <%= selectedCategory == cat.id ? 'selected' : '' %>><%= cat.icon %> <%= cat.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-gray-500 mb-1">Difficulty</label>
+        <select name="difficulty" class="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-300 outline-none bg-gray-50">
+          <option value="">Any Level</option>
+          <option value="Easy" <%= selectedDifficulty === 'Easy' ? 'selected' : '' %>>🟢 Easy</option>
+          <option value="Medium" <%= selectedDifficulty === 'Medium' ? 'selected' : '' %>>🟡 Medium</option>
+          <option value="Hard" <%= selectedDifficulty === 'Hard' ? 'selected' : '' %>>🔴 Hard</option>
+        </select>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-4">
+      <button type="submit" class="btn-primary text-white px-6 py-2.5 rounded-xl text-sm font-semibold">
+        <i class="fas fa-filter mr-1"></i> Filter
+      </button>
+      <a href="/recipes" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">
+        <i class="fas fa-times mr-1"></i> Clear
+      </a>
+      <a href="/recipes/new" class="ml-auto btn-primary text-white px-6 py-2.5 rounded-xl text-sm font-semibold">
+        <i class="fas fa-plus mr-1"></i> Add Recipe
+      </a>
+    </div>
+  </form>
+
+  <!-- Results Count -->
+  <p class="text-sm text-gray-500 mb-6">
+    Showing <strong class="text-dark"><%= recipes.length %></strong> recipe<%= recipes.length !== 1 ? 's' : '' %>
+    <% if (search) { %> for "<%= search %>"<% } %>
+  </p>
+
+  <!-- Recipe Grid -->
+  <% if (recipes.length === 0) { %>
+    <div class="text-center py-24">
+      <div class="text-7xl mb-4">😕</div>
+      <h3 class="font-display text-2xl text-gray-600 mb-2">No recipes found</h3>
+      <p class="text-gray-400 mb-6">Try a different search or <a href="/recipes/new" class="text-brand-600 font-semibold hover:underline">add the first one!</a></p>
+    </div>
+  <% } else { %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% recipes.forEach(recipe => { %>
+        <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-orange-50 flex flex-col group">
+          <!-- Image -->
+          <div class="h-44 bg-gradient-to-br from-orange-100 to-amber-100 flex items-center justify-center relative overflow-hidden">
+            <% if (recipe.image) { %>
+              <img src="/images/uploads/<%= recipe.image %>" alt="<%= recipe.title %>" class="w-full h-full object-cover" />
+            <% } else { %>
+              <span class="text-5xl opacity-40"><%= recipe.category_icon || '🍽️' %></span>
+            <% } %>
+            <div class="absolute top-3 left-3">
+              <span class="tag bg-brand-600 text-white"><%= recipe.category_name || 'General' %></span>
+            </div>
+          </div>
+
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-display text-lg font-bold text-dark mb-1 line-clamp-1 group-hover:text-brand-600 transition-colors"><%= recipe.title %></h3>
+            <p class="text-gray-400 text-sm mb-4 line-clamp-2 flex-1"><%= recipe.description || 'No description.' %></p>
+
+            <div class="flex items-center gap-3 text-xs text-gray-400 mb-4">
+              <span><i class="fas fa-clock text-brand-400 mr-1"></i><%= (recipe.prep_time || 0) + (recipe.cook_time || 0) %> min</span>
+              <span><i class="fas fa-utensils text-brand-400 mr-1"></i><%= recipe.servings %> srv</span>
+              <span class="ml-auto">
+                <%= recipe.difficulty === 'Easy' ? '🟢' : recipe.difficulty === 'Medium' ? '🟡' : '🔴' %>
+                <%= recipe.difficulty %>
+              </span>
+            </div>
+
+            <div class="flex gap-2">
+              <a href="/recipes/<%= recipe.id %>" class="flex-1 text-center bg-brand-50 text-brand-700 py-2 rounded-xl text-xs font-semibold hover:bg-brand-100 transition">
+                <i class="fas fa-eye mr-1"></i> View
+              </a>
+              <a href="/recipes/<%= recipe.id %>/edit" class="flex-1 text-center bg-gray-50 text-gray-600 py-2 rounded-xl text-xs font-semibold hover:bg-gray-100 transition">
+                <i class="fas fa-edit mr-1"></i> Edit
+              </a>
+              <form action="/recipes/<%= recipe.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this recipe?')">
+                <button type="submit" class="px-3 py-2 bg-red-50 text-red-500 rounded-xl text-xs font-semibold hover:bg-red-100 transition">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

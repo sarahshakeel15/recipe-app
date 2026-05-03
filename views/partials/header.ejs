@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title + ' | ' : '' %>RecipeHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+            },
+            dark: '#1a1208',
+            cream: '#fdf8f0',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background-color: #fdf8f0; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .nav-link { position: relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px; background:#ea580c; transition:width .3s; }
+    .nav-link:hover::after { width:100%; }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(234,88,12,0.15); }
+    .gradient-text { background: linear-gradient(135deg, #ea580c, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-bg { background: linear-gradient(135deg, #1a1208 0%, #3d1f0a 50%, #7c2d12 100%); }
+    .flash-msg { animation: slideDown 0.4s ease; }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+    .btn-primary { background: linear-gradient(135deg, #ea580c, #f97316); transition: all 0.3s; }
+    .btn-primary:hover { background: linear-gradient(135deg, #c2410c, #ea580c); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(234,88,12,0.35); }
+    .tag { display:inline-block; padding:2px 10px; border-radius:999px; font-size:.75rem; font-weight:600; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Navbar -->
+<nav class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <span class="text-2xl">🍽️</span>
+        <span class="font-display text-2xl font-bold text-dark">Recipe<span class="text-brand-600">Hub</span></span>
+      </a>
+      <!-- Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="/" class="nav-link text-gray-700 hover:text-brand-600 font-medium text-sm transition-colors">Home</a>
+        <a href="/recipes" class="nav-link text-gray-700 hover:text-brand-600 font-medium text-sm transition-colors">Recipes</a>
+        <a href="/about" class="nav-link text-gray-700 hover:text-brand-600 font-medium text-sm transition-colors">About</a>
+        <a href="/recipes/new" class="btn-primary text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md">
+          + Add Recipe
+        </a>
+      </div>
+      <!-- Mobile menu button -->
+      <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-orange-100 px-4 py-3 space-y-2">
+    <a href="/" class="block py-2 text-gray-700 font-medium">Home</a>
+    <a href="/recipes" class="block py-2 text-gray-700 font-medium">Recipes</a>
+    <a href="/about" class="block py-2 text-gray-700 font-medium">About</a>
+    <a href="/recipes/new" class="block py-2 text-brand-600 font-semibold">+ Add Recipe</a>
+  </div>
+</nav>
+
+<!-- Flash Messages -->
+<% if (typeof success_msg !== 'undefined' && success_msg.length > 0) { %>
+  <div class="flash-msg bg-green-50 border-l-4 border-green-500 text-green-800 px-6 py-3 text-sm font-medium">
+    <i class="fas fa-check-circle mr-2"></i><%= success_msg %>
+  </div>
+<% } %>
+<% if (typeof error_msg !== 'undefined' && error_msg.length > 0) { %>
+  <div class="flash-msg bg-red-50 border-l-4 border-red-500 text-red-800 px-6 py-3 text-sm font-medium">
+    <i class="fas fa-exclamation-circle mr-2"></i><%= error_msg %>
+  </div>
+<% } %>
+
+<script>
+  document.getElementById('menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+</script>

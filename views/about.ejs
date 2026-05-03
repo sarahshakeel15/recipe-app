@@ -1,0 +1,127 @@
+<%- include('partials/header', { title: 'About' }) %>
+
+<!-- HERO -->
+<section class="bg-gradient-to-br from-black via-gray-900 to-orange-600 text-white py-28 text-center">
+  <h1 class="text-6xl font-bold mb-6 tracking-tight">
+    About RecipeHub
+  </h1>
+  <p class="text-gray-300 max-w-2xl mx-auto text-lg">
+    A modern space where passion for food meets creativity and innovation.
+  </p>
+</section>
+
+<!-- INTRO -->
+<section class="bg-black text-white py-20">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-bold mb-6 text-orange-500">Why RecipeHub?</h2>
+    <p class="text-gray-400 leading-relaxed">
+      RecipeHub is built for food lovers who want more than just recipes. 
+      It's a platform to explore, create, and share your culinary ideas in a clean, interactive environment.
+    </p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="bg-gradient-to-br from-black to-gray-900 py-20">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <h2 class="text-4xl font-bold text-center mb-14 text-orange-500">
+      What You Can Do
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- CARD -->
+      <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-orange-500 
+                  shadow-md hover:shadow-orange-500/20 transform hover:-translate-y-3 
+                  transition duration-300 cursor-pointer group">
+
+        <div class="text-5xl mb-4 group-hover:scale-110 transition">🍳</div>
+        <h3 class="font-bold text-xl mb-2 text-white group-hover:text-orange-400">
+          Create Recipes
+        </h3>
+        <p class="text-gray-400 text-sm">
+          Share your own recipes with images, steps, and details.
+        </p>
+      </div>
+
+      <!-- CARD -->
+      <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-orange-500 
+                  shadow-md hover:shadow-orange-500/20 transform hover:-translate-y-3 
+                  transition duration-300 cursor-pointer group">
+
+        <div class="text-5xl mb-4 group-hover:scale-110 transition">🔍</div>
+        <h3 class="font-bold text-xl mb-2 text-white group-hover:text-orange-400">
+          Explore Recipes
+        </h3>
+        <p class="text-gray-400 text-sm">
+          Discover dishes from different cuisines and categories.
+        </p>
+      </div>
+
+      <!-- CARD -->
+      <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-orange-500 
+                  shadow-md hover:shadow-orange-500/20 transform hover:-translate-y-3 
+                  transition duration-300 cursor-pointer group">
+
+        <div class="text-5xl mb-4 group-hover:scale-110 transition">🔥</div>
+        <h3 class="font-bold text-xl mb-2 text-white group-hover:text-orange-400">
+          Stay Inspired
+        </h3>
+        <p class="text-gray-400 text-sm">
+          Keep discovering trending and popular recipes.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="bg-black py-20 text-center">
+  <h2 class="text-4xl font-bold mb-10 text-orange-500">Built With</h2>
+
+  <div class="flex flex-wrap justify-center gap-4">
+
+    <span class="px-5 py-2 bg-gray-900 border border-gray-700 rounded-full 
+                 text-gray-300 hover:bg-orange-500 hover:text-white transition cursor-pointer">
+      Node.js
+    </span>
+
+    <span class="px-5 py-2 bg-gray-900 border border-gray-700 rounded-full 
+                 text-gray-300 hover:bg-orange-500 hover:text-white transition cursor-pointer">
+      Express
+    </span>
+
+    <span class="px-5 py-2 bg-gray-900 border border-gray-700 rounded-full 
+                 text-gray-300 hover:bg-orange-500 hover:text-white transition cursor-pointer">
+      MySQL
+    </span>
+
+    <span class="px-5 py-2 bg-gray-900 border border-gray-700 rounded-full 
+                 text-gray-300 hover:bg-orange-500 hover:text-white transition cursor-pointer">
+      EJS
+    </span>
+
+    <span class="px-5 py-2 bg-gray-900 border border-gray-700 rounded-full 
+                 text-gray-300 hover:bg-orange-500 hover:text-white transition cursor-pointer">
+      Tailwind
+    </span>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-gradient-to-r from-orange-600 to-black text-white py-20 text-center">
+  <h2 class="text-4xl font-bold mb-4">Start Sharing Your Recipes</h2>
+  <p class="text-gray-300 mb-6">Join the community and create something amazing.</p>
+
+  <a href="/recipes/new"
+     class="bg-orange-500 px-10 py-4 rounded-full font-bold 
+            hover:bg-orange-600 transition transform hover:scale-105 shadow-lg">
+    Add Recipe
+  </a>
+</section>
+
+<%- include('partials/footer') %>
